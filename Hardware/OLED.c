@@ -172,6 +172,46 @@ void OLED_ClearArea(int16_t X, int16_t Y, uint8_t Width, uint8_t Height)
 }
 
 /**
+  * @brief  OLED反色函数，将OLED显存数组全部取反
+            调用此函数后，要想真正地呈现在屏幕上，还需调用更新函数
+  * @param  无
+  * @retval 无
+  */
+void OLED_Reverse(void)
+{
+	uint8_t Line, Column;
+	for(Line = 0; Line < 8; Line++)
+	{
+		for(Column = 0; Column < 128; Column++)
+		{
+			OLED_DisplayBuf[Line][Column] ^= 0xFF;
+		}
+	}
+}
+
+/**
+  * @brief   OLED区域反色函数，将OLED显存数组部分清零，
+             调用此函数后，要想真正地呈现在屏幕上，还需调用更新函数
+  * @param  X 指定区域左上角的横坐标，范围：-32768 ~ 32767，屏幕区域：0 ~ 127
+  * @param  Y 指定区域左上角的纵坐标，范围：-32768 ~ 32767，屏幕区域：0 ~ 63
+  * @param  Width 指定区域的宽度，范围：0 ~ 128
+  * @param  Height 指定区域的高度，范围：0 ~ 64
+  * @retval 无
+  */
+void OLED_ReverseArea(uint8_t X, uint8_t Y, uint8_t Width, uint8_t Height)
+{
+	uint8_t i, j;
+	for(j = Y; j < Y + Height; j++)
+	{
+		for(i = X; i < X + Width; i++)
+		{
+			//if(i >= 0 && i <= 127 && j >= 0 && j <= 63)
+			OLED_DisplayBuf[j/8][i] ^= 0x01 << (j%8);
+		}
+	}
+}
+
+/**
   * @brief  OLED更新函数，将OLED显存数组更新到OLED屏幕
   * @param  无
   * @retval 无

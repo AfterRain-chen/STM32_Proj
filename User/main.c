@@ -15,10 +15,10 @@ int main()
 //	OLED_ShowString(32, 0, "HOEGN0");
 	while (1)
     {
-		
         OLED_Update();
-		Delay_ms(20);
-    }
+		Delay_ms(500);
+		OLED_ReverseArea(0, 0, 8, 16);
+	}
 }
 
 
