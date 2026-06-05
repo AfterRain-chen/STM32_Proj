@@ -226,6 +226,22 @@ void OLED_Update(void)
 		OLED_WriteData(OLED_DisplayBuf[j], 128);
 	}
 }
+
+/**
+  * @brief  OLED在指定位置画点函数
+  *         调用此函数后，要想真正地呈现在屏幕上，还需调用更新函数
+  * @param  X 指定点的横坐标，范围：-32768 ~ 32767，屏幕区域：0 ~ 127
+  * @param  Y 指定点的纵坐标，范围：-32768 ~ 32767，屏幕区域：0 ~ 63
+  * @retval 无
+  */
+void OLED_DrawPoint(int16_t X, int16_t Y)
+{
+	if(X >= 0 && X <= 127 && Y >=0 && Y <= 63)		//超出屏幕的内容不显示
+	{
+		OLED_DisplayBuf[Y / 8][X] |= 0x01 << (Y % 8);
+	}
+}
+
 /**
   * @brief  OLED显示图像函数
   *         调用此函数后，要想真正地呈现在屏幕上，还需调用更新函数

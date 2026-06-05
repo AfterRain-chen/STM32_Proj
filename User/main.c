@@ -17,7 +17,8 @@ int main()
     {
         OLED_Update();
 		Delay_ms(500);
-		OLED_ReverseArea(0, 0, 8, 16);
+		//OLED_ReverseArea(0, 0, 8, 16);
+		//OLED_DrawPoint(8, 63);
 	}
 }
 
